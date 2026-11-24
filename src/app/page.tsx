@@ -174,15 +174,14 @@ export default function HomePage() {
           <div className="hidden px-[14%] sm:block lg:px-0">
             <HeroNetwork />
           </div>
-          {/* Mobile: the diagram collapses to a vertical chain. */}
-          <ol className="m-0 flex list-none flex-col items-center p-0 sm:hidden" aria-label="Our five engines">
-            {['Talent', 'Ventures', 'Industry', 'Institutions', 'Intelligence'].map((label, i) => (
-              <li key={label} className="flex flex-col items-center">
-                {i > 0 && <span aria-hidden className="block h-[18px] w-px bg-fl-orange/40" />}
-                <span className="font-mono text-[10px] font-medium uppercase leading-none tracking-[.14em] text-fl-accent">{label}</span>
+          {/* Mobile: the diagram becomes one wrapped row of the five engines. */}
+          <ul className="-mt-4 m-0 flex list-none flex-wrap gap-2 p-0 sm:hidden" aria-label="Our five engines">
+            {['Talent', 'Ventures', 'Industry', 'Institutions', 'Intelligence'].map((label) => (
+              <li key={label} className="border border-fl-orange/40 px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase leading-none tracking-[.12em] text-fl-accent">
+                {label}
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 

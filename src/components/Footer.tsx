@@ -12,7 +12,7 @@ import {
 
 function Column({ title, items }: { title: string; items: NavItem[] }) {
   return (
-    <div className="flex flex-col gap-[11px]">
+    <div className="flex flex-col gap-4 sm:gap-[11px]">
       <div className="mb-1 font-mono text-[10px] font-medium uppercase leading-none tracking-[.16em] text-fl-label">{title}</div>
       {items.map((item) => (
         <Link key={item.href + item.label} href={item.href} className="text-[14px] text-fl-soft hover:text-fl-paper">
@@ -27,9 +27,9 @@ const Footer = () => {
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-fl-paper/[.14] bg-fl-ink">
-      <div className="fl-wrap grid gap-12 pb-10 pt-[72px] sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]">
-        <div className="sm:col-span-2 lg:col-span-1">
-          <img src={LOGO_SRC} alt="FutureLabs" className="block h-[60px] w-auto" />
+      <div className="fl-wrap grid grid-cols-2 gap-x-6 gap-y-10 pb-10 pt-14 sm:gap-12 sm:pt-[72px] lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]">
+        <div className="col-span-2 lg:col-span-1">
+          <img src={LOGO_SRC} alt="FutureLabs" className="block h-12 w-auto sm:h-[60px]" />
           <p className="m-0 mt-[22px] max-w-[28ch] text-[19px] font-medium leading-[1.4] tracking-[-0.022em]">
             Building Africa&apos;s productive capacity through technology, human capital and entrepreneurship.
           </p>
@@ -40,7 +40,7 @@ const Footer = () => {
         <Column title="Navigate" items={FOOTER_NAV} />
         <Column title="Arms" items={FOOTER_ARMS} />
         <Column title="Programmes" items={FOOTER_PROGRAMMES} />
-        <div className="flex flex-col gap-[11px]">
+        <div className="flex flex-col gap-4 sm:gap-[11px]">
           <div className="mb-1 font-mono text-[10px] font-medium uppercase leading-none tracking-[.16em] text-fl-label">Social</div>
           {SOCIAL_LINKS.map((s) => (
             <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="text-[14px] text-fl-soft hover:text-fl-paper">
