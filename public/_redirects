@@ -1,0 +1,21 @@
+# Page redirects for Cloudflare Workers Static Assets (same rules as netlify.toml).
+# The /api/* proxies to Supabase are handled by worker/index.ts instead.
+/programs /academy 301
+/initiatives /about#what-we-build 301
+/impact /#impact 301
+/ventures /startups 302
+/intelligence /research-labs 302
+/research /research-labs 302
+/ai-hackathon /vibecode 301
+/hackathon /vibecode 301
+/event-details /events 301
+/blog/everyone-will-be-agentic /research/everyone-will-be-agentic 301
+/blog/ai-boom-short-of-cheap-money /research/ai-boom-short-of-cheap-money 301
+/blog/pind-youth-employment-case-study /case-studies/pind-youth-employment-case-study 301
+/blog/ihatch-case-study /case-studies/ihatch-case-study 301
+/blog/idice-case-study /case-studies/idice-case-study 301
+/blog/ai-fellowship-case-study /case-studies/ai-fellowship-case-study 301
+/blog/digital-skills-gap /blog 301
+/blog/african-startup-ecosystem /blog 301
+/blog/women-in-tech-africa /blog 301
+/blog/rural-innovation-hubs /blog 301

@@ -37,3 +37,4 @@ ai-economy-launch/.briefing.html
 
 # Static export output
 /out
+/.wrangler

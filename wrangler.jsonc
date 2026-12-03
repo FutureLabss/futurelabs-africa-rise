@@ -1,0 +1,18 @@
+// futurelabs.africa on Cloudflare Workers: a static site (Next.js `output: 'export'` in out/)
+// served as Workers Static Assets. Asset requests are free and never run the Worker; the
+// Worker only runs for /api/*, which it proxies to Supabase (see worker/index.ts).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "futurelabs-africa",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}
