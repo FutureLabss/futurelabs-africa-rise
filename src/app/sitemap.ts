@@ -4,8 +4,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { SITE_URL } from '@/lib/seo';
 import { PRODUCTS, pricingPath } from '@/data/products';
 
-// Rebuilt at most once an hour so new events appear without a redeploy.
-export const revalidate = 3600;
+// Built once at deploy time (static export); new events appear after the next rebuild.
+export const dynamic = 'force-static';
 
 type Entry = MetadataRoute.Sitemap[number];
 const page = (path: string, changeFrequency: Entry['changeFrequency'], priority: number): Entry => ({

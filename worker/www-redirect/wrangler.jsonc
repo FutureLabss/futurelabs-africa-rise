@@ -1,0 +1,7 @@
+// Redirects www.futurelabs.africa to the apex domain. Only www traffic runs it.
+{
+  "name": "futurelabs-africa-www",
+  "main": "index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false
+}

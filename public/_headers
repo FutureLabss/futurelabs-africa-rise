@@ -1,0 +1,19 @@
+# Response headers for Cloudflare Workers Static Assets (same as netlify.toml).
+
+# WordPress Playground (playground.wordpress.net) fetches the live-preview
+# blueprint and site package from the browser, so they need CORS.
+/playground/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+# WordPress sites check the plugin release manifest for updates; keep it fresh.
+/downloads/*.json
+  Cache-Control: public, max-age=300
+
+# Gated files must not be indexed.
+/downloads/*.pdf
+  X-Robots-Tag: noindex, nofollow
+
+# Hashed build files never change.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

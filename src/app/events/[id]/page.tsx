@@ -17,7 +17,19 @@ function summary(html: string | null) {
   return text.length > 160 ? `${text.slice(0, 157).trimEnd()}…` : text;
 }
 
-/** One fetch per request, shared by the metadata and the page. Null if missing or Supabase is unreachable. */
+// Static export: every event page is built at deploy time, so page views never run a
+// server function. Adding or editing an event needs a rebuild (Netlify build hook).
+export const dynamicParams = false;
+
+/** Both URL forms in use: /events/{slug} (events list) and /events/{uuid} (event cards). */
+export async function generateStaticParams() {
+  const { data, error } = await supabase.from('events').select('id, slug').abortSignal(AbortSignal.timeout(10000));
+  // Fail the build rather than deploy a site whose event pages are all missing.
+  if (error || !data?.length) throw new Error(`Could not load events for static export: ${error?.message ?? 'no events'}`);
+  return data.flatMap((e) => [{ id: e.slug }, { id: e.id }]);
+}
+
+/** One fetch per page, shared by the metadata and the page. Null if missing or Supabase is unreachable. */
 const getEvent = cache(async (id: string): Promise<Tables<'events'> | null> => {
   try {
     const query = supabase.from('events').select('*').abortSignal(AbortSignal.timeout(3000));
