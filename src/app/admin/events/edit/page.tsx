@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
-import { useRouter, useParams } from 'next/navigation';
+import React, { Suspense, useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,7 +20,8 @@ import RichTextEditor from '@/components/admin/RichTextEditor';
 type LocationType = Database['public']['Enums']['location_type'];
 
 const AdminEventForm: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
+  // Static export: the event id comes from ?id= instead of a dynamic segment.
+  const id = useSearchParams().get('id') ?? '';
   const isEdit = !!id;
   const router = useRouter();
   const { toast } = useToast();
@@ -246,4 +247,11 @@ const AdminEventForm: React.FC = () => {
   );
 };
 
-export default AdminEventForm;
+// useSearchParams needs a Suspense boundary in a statically exported page.
+export default function EditEventPage() {
+  return (
+    <Suspense fallback={null}>
+      <AdminEventForm />
+    </Suspense>
+  );
+}

@@ -1,9 +1,125 @@
+# Fully static site (next.config.js: output: 'export'). Netlify serves the files in
+# out/ from its CDN, so page views never run a serverless function. The Next.js
+# runtime plugin is no longer needed: there is no server code to deploy.
 [build]
   command = "npm run build"
-  publish = ".next"
+  publish = "out"
 
-[[plugins]]
-  package = "@netlify/plugin-nextjs"
+# Page redirects (moved here from next.config.js, which cannot hold redirects in a
+# static export). force = true so they win over any file at the same path, as before.
+[[redirects]]
+  from = "/programs"
+  to = "/academy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/initiatives"
+  to = "/about#what-we-build"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/impact"
+  to = "/#impact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ventures"
+  to = "/startups"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/intelligence"
+  to = "/research-labs"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/research"
+  to = "/research-labs"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/ai-hackathon"
+  to = "/vibecode"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/hackathon"
+  to = "/vibecode"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/event-details"
+  to = "/events"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/everyone-will-be-agentic"
+  to = "/research/everyone-will-be-agentic"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/ai-boom-short-of-cheap-money"
+  to = "/research/ai-boom-short-of-cheap-money"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/pind-youth-employment-case-study"
+  to = "/case-studies/pind-youth-employment-case-study"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/ihatch-case-study"
+  to = "/case-studies/ihatch-case-study"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/idice-case-study"
+  to = "/case-studies/idice-case-study"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/ai-fellowship-case-study"
+  to = "/case-studies/ai-fellowship-case-study"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/digital-skills-gap"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/african-startup-ecosystem"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/women-in-tech-africa"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/rural-innovation-hubs"
+  to = "/blog"
+  status = 301
+  force = true
 
 # WordPress Playground (playground.wordpress.net) fetches the live-preview
 # blueprint and site package from the browser, so they need CORS.
