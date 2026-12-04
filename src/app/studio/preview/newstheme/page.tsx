@@ -18,7 +18,7 @@ const PLAYGROUND = `https://playground.wordpress.net/?mode=seamless#${encodeURIC
 export const metadata: Metadata = {
   ...pageMeta({
     title: 'NewsTheme live preview — FutureLabs Studio',
-    description: 'Try the free NewsTheme WordPress theme live in your browser, with demo content and the admin area.',
+    description: 'Try the free FutureLabs NewsDesk WordPress theme live in your browser, with demo content and the admin area.',
     path: '/studio/preview/newstheme',
   }),
   // The page is mostly an embed; the product itself is described on /studio.

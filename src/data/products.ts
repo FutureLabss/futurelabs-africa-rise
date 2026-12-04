@@ -1,4 +1,5 @@
 import aiSeoRelease from '../../public/downloads/futurelabs-ai-seo.json';
+import newsDeskRelease from '../../public/downloads/futurelabs-newsdesk.json';
 import { MOJU } from './moju';
 import { PRECUT } from './precut';
 
@@ -77,7 +78,7 @@ export const PRODUCTS: Product[] = [
     id: 'newstheme',
     kind: 'WordPress theme',
     free: true,
-    name: 'NewsTheme',
+    name: 'FutureLabs NewsDesk',
     summary:
       'A fast news and magazine theme for publishers. Build the homepage, header and footer by dragging sections, and show opportunity deadlines on every post.',
     features: [
@@ -86,16 +87,28 @@ export const PRODUCTS: Product[] = [
       'Deadline badges: "Closes in 3 days"',
       '"Closing soon" homepage list',
       'Dark mode',
-      'One-click demo content',
+      'Opportunity tags: region and funding',
+      'Automatic updates with FutureLabs AI SEO',
       'Accessible and lightweight',
     ],
-    facts: ['Version 1.1.2', '420 KB', 'WordPress 6.4+ · PHP 8.0+', 'GPL licence'],
-    download: { href: '/downloads/newstheme-1.1.2.zip', version: '1.1.2', size: '420 KB' },
+    // Version, size and download come from the release manifest that the theme's
+    // release script publishes (tools/publish-site.sh); FutureLabs AI SEO reads it for updates.
+    facts: [
+      `Version ${newsDeskRelease.version}`,
+      newsDeskRelease.size,
+      `WordPress ${newsDeskRelease.requires}+ · PHP ${newsDeskRelease.requires_php}+`,
+      'GPL licence',
+    ],
+    download: {
+      href: new URL(newsDeskRelease.download_url).pathname,
+      version: newsDeskRelease.version,
+      size: newsDeskRelease.size,
+    },
     primary: { label: 'Try it live', href: '/studio/preview/newstheme' },
     secondary: { label: 'See it on OpportunityLab', href: 'https://opportunitylab.net' },
     image: {
       src: '/images/studio/newstheme.jpg',
-      alt: 'NewsTheme homepage with a featured story grid, trending posts and popular posts',
+      alt: 'FutureLabs NewsDesk homepage with a featured story grid, trending posts and popular posts',
       width: 1200,
       height: 900,
     },
@@ -103,12 +116,13 @@ export const PRODUCTS: Product[] = [
       title: 'How to install',
       items: [
         'In WordPress, go to Appearance → Themes → Add New Theme → Upload Theme and choose the zip.',
-        'Optional: install the free One Click Demo Import plugin, then use Appearance → Import Demo Data to load the sample site. The demo content is hosted here, so there is nothing else to set up.',
+        'Optional: install FutureLabs AI SEO too. It fills in deadlines, "Closing soon" lists and opportunity tags, and with Settings → General → "Install updates automatically" on it keeps both the plugin and the theme up to date.',
+        'Coming from NewsTheme 1.x? NewsDesk installs as a new theme (folder futurelabs-newsdesk). Activate it, then check your menus, widgets and Customizer settings.'
       ],
     },
     pricing: {
       available: false,
-      features: ['Everything in Free', 'NewsTheme Pro add-on', ...SUPPORT],
+      features: ['Everything in Free', 'NewsDesk Pro add-on', ...SUPPORT],
       tiers: [
         tier('personal', 1, [3, 4_000], [29, 40_000]),
         tier('business', 5, [6, 8_000], [59, 81_000]),
