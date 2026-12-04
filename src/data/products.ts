@@ -226,9 +226,10 @@ export const PRODUCTS: Product[] = [
     secondary: { label: 'See it work', href: '/precut#how' },
     image: {
       src: '/images/studio/precut.jpg',
-      alt: 'PreCut website: "Pro-level video editing on your phone. No watermark." beside a phone showing the editor timeline',
+      alt: 'Three phones running PreCut: filters, the editor with its timeline and toolbar, and styled text on a clip',
       width: 1440,
       height: 900,
+      focus: 'object-center',
     },
   },
   {

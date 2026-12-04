@@ -44,7 +44,7 @@ export default function PreCutPage() {
         <div className="fl-card overflow-hidden">
           <img
             src="/images/studio/precut.jpg"
-            alt='PreCut: "Pro-level video editing on your phone. No watermark." beside a phone showing the editor timeline'
+            alt="Three phones running PreCut: filters, the editor with its timeline and toolbar, and styled text on a clip"
             width={1440}
             height={900}
             className="block h-auto w-full"
