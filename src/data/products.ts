@@ -1,5 +1,6 @@
 import aiSeoRelease from '../../public/downloads/futurelabs-ai-seo.json';
 import { MOJU } from './moju';
+import { PRECUT } from './precut';
 
 // Products from FutureLabs Studio, shown on /studio.
 // Release files live in public/downloads/. To ship a new version: copy the zip
@@ -208,7 +209,7 @@ export const PRODUCTS: Product[] = [
     free: true,
     name: 'PreCut',
     summary:
-      'A video editor for Android with a full timeline, effects, text, music and 4K export. Every tool is free, with no watermark, no ads and no account.',
+      'A video editor for Android with a full timeline, effects, text, music and 4K export. Every tool that edits on your phone is free, with no watermark and no ads.',
     features: [
       'Timeline editing',
       'AI Edit: describe the edit',
@@ -219,13 +220,10 @@ export const PRODUCTS: Product[] = [
       'Cut by the words',
       'Export up to 4K, no watermark',
     ],
-    // From precut.netlify.app/download; update the facts and the APK link when PreCut ships a new version.
-    facts: ['Version 1.1.0', '35.4 MB', 'Android 8.0+', 'No account needed'],
-    primary: {
-      label: 'Download for Android',
-      href: 'https://github.com/SavieJay/PreWeb/releases/download/v1.1.0/PreCut-1.1.0.apk',
-    },
-    secondary: { label: 'See it work', href: 'https://precut.netlify.app/#features' },
+    // Version and size live in src/data/precut.ts, shared with the /precut page.
+    facts: [`Version ${PRECUT.version}`, PRECUT.size, `Android ${PRECUT.minAndroid}+`, 'Free, no watermark'],
+    primary: { label: 'Download for Android', href: PRECUT.apk },
+    secondary: { label: 'See it work', href: '/precut#how' },
     image: {
       src: '/images/studio/precut.jpg',
       alt: 'PreCut website: "Pro-level video editing on your phone. No watermark." beside a phone showing the editor timeline',

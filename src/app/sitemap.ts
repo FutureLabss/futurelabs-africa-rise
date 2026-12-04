@@ -17,7 +17,7 @@ const page = (path: string, changeFrequency: Entry['changeFrequency'], priority:
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [
     page('/', 'weekly', 1),
-    ...['/about', '/academy', '/startups', '/studio', '/moju', '/research-labs', '/government', '/enterprise', '/partner', '/contact'].map((p) =>
+    ...['/about', '/academy', '/startups', '/studio', '/moju', '/precut', '/research-labs', '/government', '/enterprise', '/partner', '/contact'].map((p) =>
       page(p, 'monthly', 0.8)
     ),
     ...PRODUCTS.filter((p) => p.pricing).map((p) => page(pricingPath(p.id), 'monthly', 0.7)),
